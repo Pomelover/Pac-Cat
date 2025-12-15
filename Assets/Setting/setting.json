@@ -1,0 +1,99 @@
+{
+  "Path": {
+    "RandomMapDir": "Assets/Maps",
+    "TextureDir": "Assets/Textures"
+  },
+  "Type":{
+    "RandomMode": false,
+    "GameMode":"2"
+  },
+  "Default":{
+    "DefaultMap": "Assets/Maps/testmap.csv"
+  },
+  "Texture":{
+    "TileSize":32
+  },
+  "RandomMap":{
+    "Size":4,
+    "1": "map1.csv",
+    "2": "map2.csv",
+    "3": "map3.csv",
+    "4": "map4.csv"
+  },
+  "Player":{
+    "MaxHealth":5,
+    "Speed":160.0,
+    "CollisionRadius":20.0,
+    "CollectRadius":16.0,
+    "TargetScore":1000
+  },
+  "Score":{
+    "Coin":5,
+    "CoinSet":50,
+    "Poison":-100
+  },
+  "BuffDuration":{
+    "Invincible": 10.0,
+    "Counterattack":10.0,
+    "DoubleMoney":10.0,
+    "Shield":10.0,
+    "SpeedUp":10.0,
+    "Sleep":5.0
+  },
+  "Grid":{
+    "CoinInterval":5.0,
+    "CoinSetAppearInterval":15.0,
+    "SpecialAppearInterval":5.0,
+    "CoinNumPerRound":1,
+    "CoinSetNumPerRound":4,
+    "SpecialNumPerRound":20
+  },
+  "UI":{
+    "UI_TileSize":64,
+    "Width":320,
+    "Height":800,
+    "TargetBar":{
+      "Rows":1,
+      "Cols":5,
+      "X":800.0,
+      "Y":0.0
+    },
+    "ScoreBar":{
+      "Rows":1,
+      "Cols":5,
+      "X":800.0,
+      "Y":192.0
+    },
+    "HealthBar":{
+      "Rows":1,
+      "Cols":5,
+      "X":800.0,
+      "Y":384.0
+    },
+    "BuffBar":{
+      "Rows":2,
+      "Cols":5,
+      "X":800.0,
+      "Y":576.0
+    }
+  },
+  "Enemy":{
+    "Size":2,
+    "0":{
+      "Type":"Green",
+      "Speed":120.0,
+      "Attack":1,
+      "RecoverTime":5.0,
+      "CollisionRadius":20.0,
+      "AttackRadius":16.0
+    },
+    "1":{
+      "Type":"Blue",
+      "Speed":200.0,
+      "Attack":1,
+      "RecoverTime":3.0,
+      "CollisionRadius":20.0,
+      "AttackRadius":16.0
+    }
+  }
+}
