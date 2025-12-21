@@ -12,6 +12,6 @@ namespace Pathfinding
         AStarSolver() = default;
         ~AStarSolver() = default;
 
-        GridPos operator()(const GridType& Grid, const GridPos& Source, const GridPos& Destination) override;
+        GridPos operator()(const GridType& Grid, const GridPos& Source, const GridPos& Destination, Movement LastMove) override;
     };
 }

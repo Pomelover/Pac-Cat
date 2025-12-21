@@ -27,11 +27,6 @@ struct ScoreCFG {
 	int Poison = 0;
 };
 
-struct BarCFG {
-	int Rows = 0, Cols = 0;
-	double X = 0.0, Y = 0.0;
-};
-
 struct EnemyCFG
 {
     std::string Type;
@@ -41,13 +36,7 @@ struct EnemyCFG
     double CollisionRadius;
     double AttackRadius;
 };
-enum class BarClass
-{
-	Target,
-	Score,
-	Health,
-	Buff
-};
+
 class Setting
 {
 private:
@@ -77,13 +66,6 @@ private:
 	ScoreCFG ScoreSetting;
 
 	// UI SETTING
-	int UI_TileSize;
-	int UI_Width;
-	int UI_Height;
-	BarCFG TargetBarCFG;
-	BarCFG ScoreBarCFG;
-	BarCFG HealthBarCFG;
-	BarCFG BuffBarCFG;
 
     // ENEMY SETTING
     std::vector<EnemyCFG> EnemySetting;
@@ -109,11 +91,7 @@ public:
 	double getPlayerCollectRadius() const { return PlayerCollectRadius; }
 	BuffDurationCFG getBuffDurationCFG() const { return BuffDuration; }
 	ScoreCFG getScoreCFG() const{ return ScoreSetting; }
-	BarCFG getBarCFG(BarClass barclass) const;
     EnemyCFG getEnemyCFG(int id) const { return EnemySetting[id]; }
-	int getUITileSize() const { return UI_TileSize; }
-	int getUIWidth() const { return UI_Width; }
-	int getUIHeight() const { return UI_Height; }
 	
 	// SET
 	bool setMapPath(const std::string& newMapPath);

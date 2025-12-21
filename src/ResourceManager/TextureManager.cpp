@@ -41,18 +41,6 @@ namespace TexFileName
 		"Items/Poison.png",
 	};
 
-	const std::vector<std::string> BarBlocks = {
-		"UI/Component/BarBlocks/LUBlock.png",
-		"UI/Component/BarBlocks/UpBlock.png",
-		"UI/Component/BarBlocks/RUBlock.png",
-		"UI/Component/BarBlocks/LeftBlock.png",
-		"UI/Component/BarBlocks/MiddleBlock.png",
-		"UI/Component/BarBlocks/RightBlock.png",
-		"UI/Component/BarBlocks/LDBlock.png",
-		"UI/Component/BarBlocks/DownBlock.png",
-		"UI/Component/BarBlocks/RDBlock.png",
-	};
-
     const std::vector<std::string> Enemies = {
         "Enemies/Green.png",
         "Enemies/Orange.png"
@@ -76,10 +64,6 @@ void TextureManager::LoadTextures()
 	LOG_INFO("Load Player Textures Successfully!");
 	LoadItemTextures();
 	LOG_INFO("Load Items Textures Successfully!");
-	LoadBarBlockTextures();
-	LOG_INFO("Load Bar Block Textures Successfully!");
-	LoadUIBackGround();
-	LOG_INFO("Load UI BackGround Successfully!");
     LoadEnemiesTexture();
     LOG_INFO("Load Enemy Textures Successfully!");
 }
@@ -128,32 +112,6 @@ void TextureManager::LoadItemTextures()
 		}
 		ItemTextures.push_back(std::move(tex));
 	}
-}
-
-void TextureManager::LoadBarBlockTextures()
-{
-    const std::string textureDir = Setting::getInstance().getTexturesPath();
-	const std::vector<std::string>& barBlockFiles = TexFileName::BarBlocks;
-    BarBlockTextures.reserve(barBlockFiles.size());
-
-	for (int i = 0; i < barBlockFiles.size(); ++i) {
-		const std::string filename = textureDir + '/' + barBlockFiles[i];
-		sf::Texture tex;
-		if (!tex.loadFromFile(filename)) {
-			throw std::runtime_error("Map Textures Load Failed! Path: " + filename);
-		}
-		BarBlockTextures.push_back(std::move(tex));
-	}
-}
-
-void TextureManager::LoadUIBackGround()
-{
-	const Setting& setting = Setting::getInstance();
-	const int Width = setting.getUIWidth(), Height = setting.getUIHeight();
-	const int UI_TileSize = setting.getTileSize();
-	int rows = Height / UI_TileSize, cols = Width / UI_TileSize;
-	std::vector<std::vector<int>> UIGrid(rows, std::vector<int>(cols, 0));
-	UIBackGround = Map::GenerateMap(UIGrid, MapBlockTextures, setting.getTileSize());
 }
 
 void TextureManager::LoadEnemiesTexture()

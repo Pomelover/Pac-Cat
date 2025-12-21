@@ -1,15 +1,9 @@
 #pragma once
-#include"UI/Component/Bar.h"
+#include<SFML/Graphics.hpp>
 
 class UIManager
 {
 private:
-	// BARS
-	Bar TargetBar;
-	Bar ScoreBar;
-	Bar HealthBar;
-	Bar BuffBar;
-	
 	UIManager();
 	UIManager(const UIManager& s) = delete;
 	UIManager(UIManager&& s) = delete;

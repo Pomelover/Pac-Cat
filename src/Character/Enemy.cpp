@@ -2,6 +2,7 @@
 #include"utils.h"
 #include"ResourceManager/TextureManager.h"
 #include "Character/Player.h"
+#include"Log/LogSystem.h"
 /*
 * ENEMY BASE CLASS
 */
@@ -60,7 +61,9 @@ void Enemy::FindPlayer()
     GridPos EnemyPos = Coords2GridPos(X, Y, TileSize);
     auto [PlayerX, PlayerY] = MainPlayer.getPosition();
     GridPos PlayerPos = Coords2GridPos(PlayerX, PlayerY, TileSize);
-    ForwardVec = PathFinding->operator()(GridMgr.getGrid(), EnemyPos, PlayerPos);
+
+    Movement lastMove = Vec2Movement(LastMoveVec);
+    ForwardVec = PathFinding->operator()(GridMgr.getGrid(), EnemyPos, PlayerPos, lastMove);
 }
 /*
 * GREEN ENEMY
@@ -108,12 +111,19 @@ void Green::update(double dt, sf::RenderTarget& target)
             return;
         }
     }
-
+    PathFindingTimer -= dt;
     if (CanMoveForvard(dt, target))
     {
         double NextX = X + Speed * static_cast<double>(ForwardVec.col) * dt;
         double NextY = Y + Speed * static_cast<double>(ForwardVec.row) * dt;
+        LastMoveVec = ForwardVec;
         X = NextX, Y = NextY;
+        if (PathFindingTimer <= 0)
+        {
+            SnapToTileCenter();
+            FindPlayer();
+            PathFindingTimer = PathFindingInterval;
+        }
     }
     else
     {

@@ -23,16 +23,19 @@ protected:
     sf::Sprite sprite;
 	// 寻路算法
 	Pathfinding::BaseSolver* PathFinding;
-	
+    double PathFindingTimer = 0;
+    double PathFindingInterval = 0.2;
     // 基本设置
     double X = 0, Y = 0;
     double Speed = 0;
     int Attack = 0;
     GridPos ForwardVec{ 0,0 };
+    GridPos LastMoveVec{ 0,0 };
     double RecoverInterval = 0;
     double RecoverTimer = 0;
     double RefreshInterval = 1.0 / 8;
     double RefreshTimer = 0;
+
 	// 碰撞检测
     double CollisionRadius = 0;
     double AttackRadius = 0;
@@ -69,6 +72,20 @@ protected:
     * 预计算碰撞检测
     */
     bool CanMoveForvard(double dt, sf::RenderTarget& target);
+
+    /*
+    * 格子中心
+    */
+    void SnapToTileCenter()
+    {
+        const int tileSize = Setting::getInstance().getTileSize();
+        int col = static_cast<int>(X / tileSize);
+        int row = static_cast<int>(Y / tileSize);
+
+        X = (col + 0.5) * tileSize;
+        Y = (row + 0.5) * tileSize;
+    }
+
 public:
     Enemy(const sf::Texture& texture, Player& player, Pathfinding::BaseSolver* solver = nullptr)
         :  Texture(texture), PathFinding(solver), MainPlayer(player), sprite(texture)

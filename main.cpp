@@ -1,5 +1,5 @@
 #include <SFML/Graphics.hpp>
-#include <optional>                 // 你用了 std::optional，需要这个
+#include <optional>
 #include <iostream>
 
 #include "ResourceManager/TextureManager.h"
@@ -22,17 +22,12 @@ int main()
     EnemyMgr.createEnemy(0);
     // 地图纹理 & 窗口大小
     const sf::Texture& mapTexture = GameTextureManager.getMapTexture();
-    const sf::Texture& UIBackGround = GameTextureManager.getUIBackGround();
     sf::Vector2u size = mapTexture.getSize();
-    sf::Vector2u uiSize = UIBackGround.getSize();
-    unsigned int width = size.x + uiSize.x;
+    unsigned int width = size.x;
     unsigned int height = size.y;
     std::cout << "Width:" << width << " Height:" << height << std::endl;
     sf::Sprite mapSprite(mapTexture);
-    sf::Sprite uiSprite(UIBackGround);
     mapSprite.setPosition({ 0.f, 0.f });
-    uiSprite.setPosition({ 800, 0. });
-    uiSprite.setColor(sf::Color(0, 0, 247));
 
     sf::RenderWindow window(sf::VideoMode({ width, height }), "PacMan");
     window.setFramerateLimit(60);
@@ -58,7 +53,6 @@ int main()
 
         window.clear();
         window.draw(mapSprite); 
-        window.draw(uiSprite); 
         gridMgr.drawItems(window);
         player.update(dt,window);
         player.draw(window);

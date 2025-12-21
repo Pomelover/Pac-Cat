@@ -11,7 +11,7 @@ namespace Pathfinding
         using PathType = std::vector<GridPos>;
         BaseSolver() = default;
         virtual ~BaseSolver() = default;
-        virtual GridPos operator()(const GridType& Grid, const GridPos& Source, const GridPos& Destination) = 0;
+        virtual GridPos operator()(const GridType& Grid, const GridPos& Source, const GridPos& Destination, Movement LastMove) = 0;
     };
     /*
     * ¸¨Öúº¯Êý
@@ -31,9 +31,9 @@ namespace Pathfinding
         return bestPath;
     }
 
-    inline bool isValidCoords(GridPos coords, int m, int n)
+    inline bool isValidCoords(GridPos coords, int Movement, int n)
     {
-        if (coords.row >= m and coords.col >= n) return false;
+        if (coords.row >= Movement and coords.col >= n) return false;
         if (coords.row < 0 and coords.col < 0) return false;
         return true;
     }

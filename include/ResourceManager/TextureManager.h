@@ -10,7 +10,6 @@ namespace TexFileName
 	extern const std::vector<std::string> MapBlocks;
 	extern const std::string Player;
 	extern const std::vector<std::string> Items;
-	extern const std::vector<std::string> BarBlocks;
     extern const std::vector<std::string> Enemies;
 }
 class Setting;
@@ -22,8 +21,6 @@ private:
 	sf::Texture PlayerTexture;
 	sf::Texture MapTexture;
 	std::vector<sf::Texture> ItemTextures;
-	std::vector<sf::Texture> BarBlockTextures;
-	sf::Texture UIBackGround;
     std::vector<sf::Texture> EnemyTextures;
 
 	TextureManager();
@@ -39,8 +36,6 @@ private:
 	void LoadMapTexture();
 	void LoadPlayerTexture();
 	void LoadItemTextures();
-	void LoadBarBlockTextures();
-	void LoadUIBackGround();
     void LoadEnemiesTexture();
 public:
 	static TextureManager& getInstance() {
@@ -54,7 +49,5 @@ public:
 	const sf::Texture& getPlayerTexture() const { return PlayerTexture; }
 	const std::vector<sf::Texture>& getItemTextures() const { return ItemTextures; }
 	const sf::Texture& getItemTexture(std::size_t index) const { return ItemTextures.at(index); }
-	const std::vector<sf::Texture>& getBarBlockTextures() const { return BarBlockTextures; }
-	const sf::Texture& getUIBackGround() const { return UIBackGround; }
     const std::vector<sf::Texture>& getEnemyTextures() const { return EnemyTextures; }
 };

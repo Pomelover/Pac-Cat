@@ -1,5 +1,6 @@
 #pragma once
 #include <ostream>
+#include<vector>
 
 class GridPos
 {
@@ -90,5 +91,25 @@ inline GridPos Movement2ForwardVec(Movement movement)
     case Movement::Right: return GridPos(0, 1);
     default:
         return GridPos(0, 0);
+    }
+}
+inline Movement Vec2Movement(const GridPos& v)
+{
+    if (v.row == -1 && v.col == 0) return Movement::Up;
+    if (v.row == 1 && v.col == 0) return Movement::Down;
+    if (v.row == 0 && v.col == -1) return Movement::Left;
+    if (v.row == 0 && v.col == 1)  return Movement::Right;
+    return Movement::Stay;
+}
+
+inline std::vector<Movement> GetDirs(Movement LastMovement)
+{
+    switch (LastMovement)
+    {
+    case Movement::Up:    return { Movement::Up,    Movement::Right, Movement::Left,  Movement::Down };
+    case Movement::Right: return { Movement::Right, Movement::Down,  Movement::Up,    Movement::Left };
+    case Movement::Down:  return { Movement::Down,  Movement::Left,  Movement::Right, Movement::Up };
+    case Movement::Left:  return { Movement::Left,  Movement::Up,    Movement::Down,  Movement::Right };
+    default:       return { Movement::Up,    Movement::Right, Movement::Down,  Movement::Left };
     }
 }

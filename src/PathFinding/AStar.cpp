@@ -7,7 +7,7 @@
 #include<iostream>
 namespace Pathfinding
 {
-    GridPos AStarSolver::operator()(const GridType& Grid, const GridPos& Source, const GridPos& Destination)
+    GridPos AStarSolver::operator()(const GridType& Grid, const GridPos& Source, const GridPos& Destination, Movement LastMove)
     {
         const int rows = Grid.size(), cols = Grid[0].size();
         // 启发式函数
@@ -31,12 +31,12 @@ namespace Pathfinding
         std::vector<std::vector<int>> dist(rows, std::vector<int>(cols, INT_MAX));
         std::vector<GridPos> visited = {};
         std::vector<GridPos> bestPath = {};
-        std::unordered_map<GridPos, GridPos> f;//存储父结点
+        std::unordered_map<GridPos, GridPos> f;
         q.push({ HeuristicFunc(Source,Destination), Source });
         dist[Source.row][Source.col] = 0;
         f[Source] = Source;
         bool hasFound = false;
-        std::vector<Movement> dirs = { Movement::Up,Movement::Right,Movement::Down,Movement::Left };
+        std::vector<Movement> dirs = GetDirs(LastMove);
 
         while (!q.empty())
         {

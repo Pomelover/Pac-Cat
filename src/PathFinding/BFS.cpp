@@ -10,19 +10,18 @@ namespace Pathfinding
 {
     GridPos bfsSolver::operator()(const GridType& Grid,
         const GridPos& Source,
-        const GridPos& Destination)
+        const GridPos& Destination,
+        Movement LastMove)
     {
-        // 防御：空地图
         if (Grid.empty() || Grid[0].empty())
         {
             LOG_ERROR("Grid is empty!");
-            return Movement2ForwardVec(Movement::Stay); // (0,0)
+            return Movement2ForwardVec(Movement::Stay);
         }
 
-        // 起点就是终点：不动
         if (Source == Destination)
         {
-            return Movement2ForwardVec(Movement::Stay); // (0,0)
+            return Movement2ForwardVec(Movement::Stay);
         }
 
         const int rows = static_cast<int>(Grid.size());
@@ -35,12 +34,7 @@ namespace Pathfinding
         q.push(Source);
         parent[Source] = Source;
         bool hasFound = false;
-        std::vector<Movement> dirs = {
-            Movement::Up,
-            Movement::Right,
-            Movement::Down,
-            Movement::Left
-        };
+        std::vector<Movement> dirs = GetDirs(LastMove);
 
         while (!q.empty() && !hasFound)
         {

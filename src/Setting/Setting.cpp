@@ -73,20 +73,6 @@ Setting::Setting()
 	ScoreSetting.Poison = settingJson["Score"]["Poison"].get<int>();
 
 	// UI SETTING
-	auto loadBarCFGFromJson = [&](BarCFG& barCFG, const std::string& name) -> void
-		{
-			barCFG.Cols = settingJson["UI"][name]["Cols"].get<int>();
-			barCFG.Rows = settingJson["UI"][name]["Rows"].get<int>();
-			barCFG.X = settingJson["UI"][name]["X"].get<double>();
-			barCFG.Y = settingJson["UI"][name]["Y"].get<double>();
-		};
-	UI_TileSize = settingJson["UI"]["UI_TileSize"].get<int>();
-	UI_Width= settingJson["UI"]["Width"].get<int>();
-	UI_Height= settingJson["UI"]["Height"].get<int>();
-	loadBarCFGFromJson(TargetBarCFG, "TargetBar");
-	loadBarCFGFromJson(ScoreBarCFG, "ScoreBar");
-	loadBarCFGFromJson(HealthBarCFG, "HealthBar");
-	loadBarCFGFromJson(BuffBarCFG, "BuffBar");
 
     //ENEMY SETTING
     int EnemyTypeNum = settingJson["Enemy"]["Size"].get<int>();
@@ -112,19 +98,6 @@ Setting& Setting::getInstance()
 	return setting;
 }
 
-BarCFG Setting::getBarCFG(BarClass barclass) const
-{
-	switch (barclass)
-	{
-	case BarClass::Target: return TargetBarCFG;
-	case BarClass::Score: return ScoreBarCFG;
-	case BarClass::Health: return HealthBarCFG;
-	case BarClass::Buff: return BuffBarCFG;
-	default:
-		return BarCFG();
-	}
-	return BarCFG();
-}
 
 /*
 * SET FUNCTION
